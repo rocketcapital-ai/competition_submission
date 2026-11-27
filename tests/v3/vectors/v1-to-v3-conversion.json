@@ -1,0 +1,199 @@
+{
+  "description": "v1 predictions converted into v3 predictions (docs/V1-TO-V3-CONVERSION.md). Each case gives a v1 file, the challenge's asset list, the cap on held assets and the symbol renames, and either the v3 payload (fixed point, 1e18 is 1.0, in the order of the asset list) with the symbols dropped and the assets missing, or the reason of the refusal. The expected values are computed by hand, not by the code.",
+  "cases": [
+    {
+      "name": "updown: symbols outside the list dropped, a missing asset not held, divided by the norm 0.5",
+      "competition": "updown",
+      "v1_file": "symbol,prediction\nBTC,0.2\nETH,-0.1\nFOO,0.5\nSOL,0.1\n\nXRP,0.1\n",
+      "assets": ["BTC", "ETH", "SOL", "XRP", "DOGE"],
+      "max_held": 200,
+      "aliases": {},
+      "payload": ["400000000000000000", "-200000000000000000", "200000000000000000", "200000000000000000", "0"],
+      "dropped": ["FOO"],
+      "missing": ["DOGE"]
+    },
+    {
+      "name": "updown: the cap keeps the largest absolute values, the earlier in the list at a tie",
+      "competition": "updown",
+      "v1_file": "BTC,0.3\nETH,-0.3\nSOL,0.3\nXRP,0.1\n",
+      "assets": ["BTC", "ETH", "SOL", "XRP"],
+      "max_held": 2,
+      "aliases": {},
+      "payload": ["500000000000000000", "-500000000000000000", "0", "0"],
+      "dropped": [],
+      "missing": []
+    },
+    {
+      "name": "updown: a renamed symbol",
+      "competition": "updown",
+      "v1_file": "RNDR,1\nBTC,3\n",
+      "assets": ["BTC", "RENDER"],
+      "max_held": 200,
+      "aliases": {"RNDR": "RENDER"},
+      "payload": ["750000000000000000", "250000000000000000"],
+      "dropped": [],
+      "missing": []
+    },
+    {
+      "name": "updown: thirds, rounded to the nearest unit",
+      "competition": "updown",
+      "v1_file": "BTC,1\nETH,1\nSOL,1\n",
+      "assets": ["BTC", "ETH", "SOL"],
+      "max_held": 200,
+      "aliases": {},
+      "payload": ["333333333333333333", "333333333333333333", "333333333333333333"],
+      "dropped": [],
+      "missing": []
+    },
+    {
+      "name": "updown: a value that rounds to 0 is not held",
+      "competition": "updown",
+      "v1_file": "BTC,1000000000000000000\nETH,0.1\n",
+      "assets": ["BTC", "ETH"],
+      "max_held": 200,
+      "aliases": {},
+      "payload": ["1000000000000000000", "0"],
+      "dropped": [],
+      "missing": []
+    },
+    {
+      "name": "updown: a duplicate symbol, the first value kept",
+      "competition": "updown",
+      "v1_file": "BTC,1\nETH,-1\nBTC,5\n",
+      "assets": ["BTC", "ETH"],
+      "max_held": 200,
+      "aliases": {},
+      "duplicates": ["BTC"],
+      "payload": ["500000000000000000", "-500000000000000000"],
+      "dropped": [],
+      "missing": []
+    },
+    {
+      "name": "updown refused: every value 0",
+      "competition": "updown",
+      "v1_file": "BTC,0\nETH,0\n",
+      "assets": ["BTC", "ETH"],
+      "max_held": 200,
+      "aliases": {},
+      "error": "no position"
+    },
+    {
+      "name": "updown refused: no symbol in the list",
+      "competition": "updown",
+      "v1_file": "FOO,1\n",
+      "assets": ["BTC", "ETH"],
+      "max_held": 200,
+      "aliases": {},
+      "error": "no position"
+    },
+    {
+      "name": "updown refused: a cap of 0",
+      "competition": "updown",
+      "v1_file": "BTC,1\n",
+      "assets": ["BTC"],
+      "max_held": 0,
+      "aliases": {},
+      "error": "cap below 1"
+    },
+    {
+      "name": "refused: a value that is not a number",
+      "competition": "updown",
+      "v1_file": "BTC,abc\n",
+      "assets": ["BTC"],
+      "max_held": 200,
+      "aliases": {},
+      "error": "not a number"
+    },
+    {
+      "name": "refused: a value that is not finite",
+      "competition": "neutral",
+      "v1_file": "BTC,nan\nETH,1\n",
+      "assets": ["BTC", "ETH"],
+      "max_held": 200,
+      "aliases": {},
+      "error": "not a number"
+    },
+    {
+      "name": "neutral: an even number of assets, the v1 allocation 2(r-1)/(n-1)-1 divided by its norm",
+      "competition": "neutral",
+      "v1_file": "BTC,0.9\nETH,0.1\nSOL,0.5\nXRP,0.3\n",
+      "assets": ["BTC", "ETH", "SOL", "XRP", "DOGE"],
+      "max_held": 200,
+      "aliases": {},
+      "payload": ["375000000000000000", "-375000000000000000", "125000000000000000", "-125000000000000000", "0"],
+      "dropped": [],
+      "missing": ["DOGE"]
+    },
+    {
+      "name": "neutral: ties share their average rank",
+      "competition": "neutral",
+      "v1_file": "BTC,2\nETH,5\nSOL,5\n",
+      "assets": ["BTC", "ETH", "SOL", "XRP"],
+      "max_held": 200,
+      "aliases": {},
+      "payload": ["-500000000000000000", "250000000000000000", "250000000000000000", "0"],
+      "dropped": [],
+      "missing": ["XRP"]
+    },
+    {
+      "name": "neutral: an odd number of assets, the middle one not held",
+      "competition": "neutral",
+      "v1_file": "BTC,1\nETH,2\nSOL,3\nXRP,4\nDOGE,5\n",
+      "assets": ["BTC", "ETH", "SOL", "XRP", "DOGE"],
+      "max_held": 200,
+      "aliases": {},
+      "payload": ["-333333333333333333", "-166666666666666667", "0", "166666666666666667", "333333333333333333"],
+      "dropped": [],
+      "missing": []
+    },
+    {
+      "name": "neutral: values equal in absolute value with both signs are valid",
+      "competition": "neutral",
+      "v1_file": "BTC,1\nETH,-1\n",
+      "assets": ["BTC", "ETH"],
+      "max_held": 200,
+      "aliases": {},
+      "payload": ["500000000000000000", "-500000000000000000"],
+      "dropped": [],
+      "missing": []
+    },
+    {
+      "name": "neutral: the cap keeps as many of the highest as of the lowest, the earlier in the list at a tie",
+      "competition": "neutral",
+      "v1_file": "BTC,1\nETH,1\nSOL,3\nXRP,5\nDOGE,5\n",
+      "assets": ["BTC", "ETH", "SOL", "XRP", "DOGE"],
+      "max_held": 3,
+      "aliases": {},
+      "payload": ["-500000000000000000", "0", "0", "500000000000000000", "0"],
+      "dropped": [],
+      "missing": []
+    },
+    {
+      "name": "neutral refused: one asset",
+      "competition": "neutral",
+      "v1_file": "BTC,1\nFOO,2\n",
+      "assets": ["BTC", "ETH"],
+      "max_held": 200,
+      "aliases": {},
+      "error": "fewer than 2 assets"
+    },
+    {
+      "name": "neutral refused: every value the same",
+      "competition": "neutral",
+      "v1_file": "BTC,0.5\nETH,0.5\nSOL,0.5\n",
+      "assets": ["BTC", "ETH", "SOL"],
+      "max_held": 200,
+      "aliases": {},
+      "error": "no position"
+    },
+    {
+      "name": "neutral refused: a cap of 1",
+      "competition": "neutral",
+      "v1_file": "BTC,1\nETH,2\n",
+      "assets": ["BTC", "ETH"],
+      "max_held": 1,
+      "aliases": {},
+      "error": "cap below 2"
+    }
+  ]
+}

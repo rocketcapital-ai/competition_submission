@@ -1,0 +1,133 @@
+{
+ "yiedl.__all__": [
+  "Delegate",
+  "Submitter"
+ ],
+ "yiedl.contracts": {
+  "Competition": {
+   "__init__": "(self, json_interface, w3, address, controlling_account=None)",
+   "acceptStakingDelegationFor": "(self, submitter, gas_price_in_wei)",
+   "address": "(self)",
+   "delegateStaking": "(self, invited_staker, submitter, is_cancel, gas_price_in_wei, keyword bypass_check=False)",
+   "getDatasetHash": "(self, challenge_number)",
+   "getDeadlines": "(self, challenge_number, index)",
+   "getDelegate": "(self, submitter)",
+   "getInvited": "(self, submitter)",
+   "getKeyHash": "(self, challenge_number)",
+   "getLatestChallengeNumber": "(self)",
+   "getPhase": "(self, challenge_number)",
+   "getStake": "(self, participant)",
+   "getStakeThreshold": "(self)",
+   "getSubmission": "(self, challenge_number, participant)",
+   "setStakeForSelf": "(self, amount_token, gas_price_in_wei)",
+   "setStakeForSubmitter": "(self, amount_token, submitter_address, gas_price_in_wei)",
+   "stakeAndSubmit": "(self, amount_token, submission_hash, gas_price_in_wei)",
+   "submit": "(self, submission_hash, gas_price_in_wei)"
+  },
+  "Token": {
+   "__init__": "(self, json_interface, w3, address, controlling_account=None)",
+   "address": "(self)",
+   "allowance": "(self, owner, spender)",
+   "approve": "(self, spender, amount, gas_price_in_wei)",
+   "balanceOf": "(self, account)",
+   "name": "(self)",
+   "symbol": "(self)"
+  }
+ },
+ "yiedl.delegate": {
+  "Delegate": {
+   "__init__": "(self, jwt, address, competition=None, private_key=None, keyword url=None, keyword verbose=True)",
+   "accept_invite_for": "(self, submitter, gas_price_in_gwei=None)",
+   "address": "(self)",
+   "approve_competition": "(self, gas_price_in_gwei=None)",
+   "approve_competition_with_amount": "(self, amount, gas_price_in_gwei=None)",
+   "cancel_delegate_invitation": "(self, delegate_address, submitter, gas_price_in_gwei=None)",
+   "get_delegate": "(self, submitter)",
+   "get_invited": "(self, submitter)",
+   "get_matic_balance": "(self)",
+   "get_pol_balance": "(self)",
+   "get_stake": "(self, submitter)",
+   "get_stake_threshold": "(self)",
+   "get_submission_cid": "(self, challenge_number, submitter)",
+   "get_yiedl_allowance_for_competition": "(self)",
+   "get_yiedl_balance": "(self)",
+   "invite_delegate": "(self, delegate_address, submitter, gas_price_in_gwei=None, bypass_check=False)",
+   "set_stake": "(self, amount, submitter, auto_approve=True, gas_price_in_gwei=None)",
+   "w3": "(self)",
+   "withdraw_all_stake": "(self, submitter, gas_price_in_gwei=None)",
+   "withdraw_approval_for_competition": "(self, gas_price_in_gwei=None)"
+  }
+ },
+ "yiedl.settings": {},
+ "yiedl.submitter": {
+  "Submitter": {
+   "__init__": "(self, jwt, address, competition=None, private_key=None, keyword url=None, keyword verbose=True)",
+   "accept_invite_for_self": "(self, gas_price_in_gwei=None)",
+   "address": "(self)",
+   "approve_competition": "(self, gas_price_in_gwei=None)",
+   "approve_competition_with_amount": "(self, amount, gas_price_in_gwei=None)",
+   "cancel_delegate_invitation": "(self, delegate_address, gas_price_in_gwei=None)",
+   "download_and_check": "(self, original_submission_file_path, keep_temp_files=False)",
+   "download_and_unzip_daily_dataset": "(destination_directory=None, filename=None, verify_latest=True)",
+   "download_and_unzip_weekly_dataset": "(self, destination_directory=None, filename=None, challenge_number=None, ipfs_only=False, verify_latest=True)",
+   "get_dataset": "(self, destination_directory, challenge_number=None)",
+   "get_delegate": "(self)",
+   "get_invited": "(self)",
+   "get_matic_balance": "(self)",
+   "get_pol_balance": "(self)",
+   "get_stake": "(self)",
+   "get_stake_threshold": "(self)",
+   "get_submission_cid": "(self, challenge_number)",
+   "get_yiedl_allowance_for_competition": "(self)",
+   "get_yiedl_balance": "(self)",
+   "invite_delegate": "(self, delegate_address, gas_price_in_gwei=None, bypass_check=False)",
+   "remove_submission": "(self, gas_price_in_gwei=None)",
+   "save_df_to_csv": "(self, df, file_path=None)",
+   "set_stake": "(self, amount, auto_approve=True, gas_price_in_gwei=None)",
+   "stake_and_submit": "(self, amount, file_path, auto_approve=True, gas_price_in_gwei=None)",
+   "submit": "(self, file_path, gas_price_in_gwei=None)",
+   "w3": "(self)",
+   "withdraw": "(self, gas_price_in_gwei=None)",
+   "withdraw_all_stake": "(self, gas_price_in_gwei=None)",
+   "withdraw_approval_for_competition": "(self, gas_price_in_gwei=None)"
+  }
+ },
+ "yiedl.tools": {
+  "CompetitionIds": {
+   "__init__": "(self)"
+  },
+  "CompetitionParams": {
+   "__init__": "(self, address, encrypted_directory)"
+  },
+  "GasPriceMode": {
+   "__init__": "(self)"
+  },
+  "cid_to_hash": "(cid)",
+  "decimal_to_uint": "(decimal_value, decimal_places=6)",
+  "decrypt_file": "(file_name, decrypt_key_file, decrypted_file_name=None)",
+  "download_daily_yiedl_dataset": "(local_filepath=None, show_progress=True)",
+  "download_historical_yiedl_dataset": "(local_filepath=None, show_progress=True)",
+  "download_latest_yiedl_dataset": "(local_filepath=None, show_progress=True)",
+  "download_weekly_yiedl_dataset": "(local_filepath=None, show_progress=True)",
+  "encrypt_csv": "(file_path, submitter_address, encrypted_directory, public_key)",
+  "get_account_address": "(private_key)",
+  "get_avg_gas_price_in_gwei": "(mode='fast', retry_seconds=3, num_retries=10)",
+  "get_base_gas_price_in_gwei": "()",
+  "hash_to_cid": "(hash_obj)",
+  "is_latest_sunday": "(latest_date_str)",
+  "network_read": "(params, method='eth_call', retry_seconds=3, num_retries=10)",
+  "pin_file_to_ipfs": "(filename, jwt, cid_version=0, retry_seconds=3, num_retries=10)",
+  "remove_file": "(filepath)",
+  "retrieve_content": "(cid, retry_seconds=3, num_retries=10)",
+  "retrieve_file": "(cid, destination=None, retry_seconds=3, num_retries=10)",
+  "save_df_to_csv": "(df, filepath)",
+  "send_transaction": "(w3, controlling_account, method, args, gas_price_in_wei)",
+  "set_gas_price_in_gwei": "(gas_price_in_gwei=None)",
+  "stream_and_unzip_from_ipfs": "(cid, filepath, challenge, gateway=None, pinata_access_token=None, unlimited_search=False, verbose=False)",
+  "uint_to_decimal": "(uint_value, decimal_places=6)",
+  "unzip_dir": "(zipped_file, extract_dest=None)",
+  "verify_daily_dataset_is_latest": "(dataset_dir)",
+  "verify_weekly_dataset_is_latest": "(dataset_dir)",
+  "zip_file": "(file_path, dest=None)"
+ }
+}

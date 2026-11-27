@@ -1,0 +1,17 @@
+{
+  "source": "made by make_delegate_link of the contract repository Python library (handover-yiedl-competition, branch v3-subaccounts, commit 76fc024) from these inputs, with tests/v3/contracts_library_link.py; public test keys only",
+  "chain_id": 999,
+  "delegate_key": "0xf214f2b2cd398c806f84e317254e0f0b801d0643303237d97a22a48e01628897",
+  "link_key": "0xa267530f49f8280200edf313ee7af6b827f2a8bce2897751d06a843f644967b1",
+  "registries": [
+    "0x3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a",
+    "0x3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f"
+  ],
+  "nonces": {
+    "0x3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a": 0,
+    "0x3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f": 3
+  },
+  "time": 1800000000,
+  "valid_seconds": 3600,
+  "link_string": "yiedl-secret-delegate-link:v1:eyJjaGFpbklkIjo5OTksImRlbGVnYXRlIjoiMHhCY2Q0MDQyREU0OTlEMTRlNTUwMDFDY2JCMjRhNTUxRjNiOTU0MDk2IiwibGlua0tleSI6IjB4YTI2NzUzMGY0OWY4MjgwMjAwZWRmMzEzZWU3YWY2YjgyN2YyYThiY2UyODk3NzUxZDA2YTg0M2Y2NDQ5NjdiMSIsInZhbGlkVW50aWwiOjE4MDAwMDM2MDAsInJlZ2lzdHJpZXMiOlt7InJlZ2lzdHJ5IjoiMHgzQTNhM0EzYTNBM0EzYTNBM2EzQTNhM0EzYTNhM0EzYTNBM2EzYTNhIiwibm9uY2UiOjAsInNpZ25hdHVyZSI6IjB4ODI5ZTIyYmE4NzU1MTYyYjA5MTAwNjdhNjRjM2ZhMzdlOWU5YzljMTNhMTQ5N2E2MGRkNjg1YzkyODhkZDYxNzUxMjI3N2UzMWIyNmQwMTIyZTQzMGY5YzM2MTgzMGFhZGUwMzk2ZmZlODE5ODZkYTZlNzVmMjdhZTkyZGQ0NWMxYiJ9LHsicmVnaXN0cnkiOiIweDNmM0YzRjNGM0YzRjNmM2YzRjNmM0YzZjNmM0YzRjNGM2YzZjNmM2YiLCJub25jZSI6Mywic2lnbmF0dXJlIjoiMHhhY2I3NzNiMDc1ZWVkYTVmY2U0YTQ1NTAzNjllMmIyZTU1ZWU5ZjdkZDMyMGYzMzYzY2I2YWUwY2VlZDlhNjEyMzIzNGI2NmQwNmQwNjU2NzZhNWQxOTk1ZTg5M2M1ODU5MmFmMDAyMDliYzY4ZjlhYTE5YWU4YzRmMDJjNzdmMzFiIn1dfQ"
+}

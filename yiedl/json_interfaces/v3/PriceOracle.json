@@ -1,0 +1,98 @@
+[
+ {
+  "type": "function",
+  "name": "arePricesLocked",
+  "inputs": [
+   {
+    "name": "assetIds",
+    "type": "uint16[]",
+    "internalType": "uint16[]"
+   },
+   {
+    "name": "timestamp",
+    "type": "uint64",
+    "internalType": "uint64"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "locked",
+    "type": "bool",
+    "internalType": "bool"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "arePricesLockedAndAvailable",
+  "inputs": [
+   {
+    "name": "assetIds",
+    "type": "uint16[]",
+    "internalType": "uint16[]"
+   },
+   {
+    "name": "timestamp",
+    "type": "uint64",
+    "internalType": "uint64"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "availableAndLocked",
+    "type": "bool",
+    "internalType": "bool"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "arePricesReady",
+  "inputs": [
+   {
+    "name": "assetIds",
+    "type": "uint16[]",
+    "internalType": "uint16[]"
+   },
+   {
+    "name": "timestamp",
+    "type": "uint64",
+    "internalType": "uint64"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "ready",
+    "type": "bool",
+    "internalType": "bool"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getPrices",
+  "inputs": [
+   {
+    "name": "assetIds",
+    "type": "uint16[]",
+    "internalType": "uint16[]"
+   },
+   {
+    "name": "timestamp",
+    "type": "uint64",
+    "internalType": "uint64"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "prices",
+    "type": "int128[]",
+    "internalType": "int128[]"
+   }
+  ],
+  "stateMutability": "view"
+ }
+]

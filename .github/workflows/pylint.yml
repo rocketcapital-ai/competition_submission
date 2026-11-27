@@ -23,3 +23,12 @@ jobs:
       - name: Analysing the code with pylint
         run: |
           uv run pylint $(git ls-files '*.py')
+
+      - name: Running the v3 tests
+        run: |
+          uv run pytest tests/v3 -q
+
+      - name: Running the v3 tests on the oldest web3 allowed
+        run: |
+          uv run --with web3==7.7.0 python -c "import web3; assert web3.__version__ == '7.7.0', web3.__version__"
+          uv run --with web3==7.7.0 pytest tests/v3 -q

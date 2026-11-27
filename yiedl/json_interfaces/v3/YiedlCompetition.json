@@ -1,0 +1,2739 @@
+[
+ {
+  "type": "function",
+  "name": "DEFAULT_ADMIN_ROLE",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "ROLE_MANAGER",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "ROLE_OPERATOR",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "ROLE_TREASURER",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "abortChallenge",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "activeChallengeCount",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint32",
+    "internalType": "uint32"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "assetCount",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint16",
+    "internalType": "uint16"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "assetIdBySymbol",
+  "inputs": [
+   {
+    "name": "",
+    "type": "bytes8",
+    "internalType": "bytes8"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint16",
+    "internalType": "uint16"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "assetSymbols",
+  "inputs": [
+   {
+    "name": "",
+    "type": "uint16",
+    "internalType": "uint16"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bytes8",
+    "internalType": "bytes8"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "balances",
+  "inputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "challengeCounter",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint32",
+    "internalType": "uint32"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "challengeIdByAdminPublicKeyHash",
+  "inputs": [
+   {
+    "name": "",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint32",
+    "internalType": "uint32"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "closeSubmissions",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "competitionPool",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "computeSubmissionHash",
+  "inputs": [
+   {
+    "name": "staker",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "requestId",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "payload",
+    "type": "int128[]",
+    "internalType": "int128[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "stateMutability": "pure"
+ },
+ {
+  "type": "function",
+  "name": "creditMarketplaceRewards",
+  "inputs": [
+   {
+    "name": "rewardToken",
+    "type": "address",
+    "internalType": "contract IERC20"
+   },
+   {
+    "name": "stakers",
+    "type": "address[]",
+    "internalType": "address[]"
+   },
+   {
+    "name": "amounts",
+    "type": "uint256[]",
+    "internalType": "uint256[]"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "depositBalance",
+  "inputs": [
+   {
+    "name": "amount",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "evaluateBatch",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "stakers",
+    "type": "address[]",
+    "internalType": "address[]"
+   },
+   {
+    "name": "cleartextPayloads",
+    "type": "int128[][]",
+    "internalType": "int128[][]"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "finalizeChallenge",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "fundPool",
+  "inputs": [
+   {
+    "name": "amount",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "getAbortedLockedStakes",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "stakers_",
+    "type": "address[]",
+    "internalType": "address[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "lockedStakes",
+    "type": "uint256[]",
+    "internalType": "uint256[]"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getAdminPublicKeyHashes",
+  "inputs": [
+   {
+    "name": "challengeIds",
+    "type": "uint32[]",
+    "internalType": "uint32[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "hashes",
+    "type": "bytes32[]",
+    "internalType": "bytes32[]"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getAdminPublicKeys",
+  "inputs": [
+   {
+    "name": "challengeIds",
+    "type": "uint32[]",
+    "internalType": "uint32[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "adminPublicKeys",
+    "type": "bytes[]",
+    "internalType": "bytes[]"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getAssetSymbols",
+  "inputs": [
+   {
+    "name": "assetIds_",
+    "type": "uint16[]",
+    "internalType": "uint16[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "symbols",
+    "type": "bytes8[]",
+    "internalType": "bytes8[]"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getBalances",
+  "inputs": [
+   {
+    "name": "users",
+    "type": "address[]",
+    "internalType": "address[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "freeBalances",
+    "type": "uint256[]",
+    "internalType": "uint256[]"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getChallengeInfo",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "phase",
+    "type": "uint8",
+    "internalType": "enum YiedlStorage.Phase"
+   },
+   {
+    "name": "evaluatedAssetIds",
+    "type": "uint16[]",
+    "internalType": "uint16[]"
+   },
+   {
+    "name": "reservePool",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "submissionDeadline",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "submitterCount",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "evaluatedCount",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "settlementAppliedCount",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "slashCount",
+    "type": "uint32",
+    "internalType": "uint32"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getChallengeInfoBatch",
+  "inputs": [
+   {
+    "name": "challengeIds",
+    "type": "uint32[]",
+    "internalType": "uint32[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "challengeInfo",
+    "type": "tuple[]",
+    "internalType": "struct YiedlStorage.ChallengeInfoView[]",
+    "components": [
+     {
+      "name": "challengeId",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "phase",
+      "type": "uint8",
+      "internalType": "enum YiedlStorage.Phase"
+     },
+     {
+      "name": "evaluatedAssetIds",
+      "type": "uint16[]",
+      "internalType": "uint16[]"
+     },
+     {
+      "name": "reservePool",
+      "type": "uint256",
+      "internalType": "uint256"
+     },
+     {
+      "name": "submissionDeadline",
+      "type": "uint64",
+      "internalType": "uint64"
+     },
+     {
+      "name": "priceReferenceStart",
+      "type": "uint64",
+      "internalType": "uint64"
+     },
+     {
+      "name": "priceReferenceEnd",
+      "type": "uint64",
+      "internalType": "uint64"
+     },
+     {
+      "name": "evaluationDeadline",
+      "type": "uint64",
+      "internalType": "uint64"
+     },
+     {
+      "name": "submitterCount",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "evaluatedCount",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "settlementAppliedCount",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "slashCount",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "rawNetSettlement",
+      "type": "int256",
+      "internalType": "int256"
+     },
+     {
+      "name": "scalingFactorX18",
+      "type": "uint256",
+      "internalType": "uint256"
+     },
+     {
+      "name": "adminPublicKeyHash",
+      "type": "bytes32",
+      "internalType": "bytes32"
+     }
+    ]
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getChallengeSubmitters",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "startIndex",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "batchSize",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "submitters_",
+    "type": "address[]",
+    "internalType": "address[]"
+   },
+   {
+    "name": "nextIndex",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getLatestChallengeId",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint32",
+    "internalType": "uint32"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getOpenChallenges",
+  "inputs": [
+   {
+    "name": "startIndex",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "batchSize",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "challengeIds",
+    "type": "uint32[]",
+    "internalType": "uint32[]"
+   },
+   {
+    "name": "nextIndex",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getPendingAbortedReleaseBatch",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "startIndex",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "batchSize",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "stakers",
+    "type": "address[]",
+    "internalType": "address[]"
+   },
+   {
+    "name": "nextIndex",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getPendingEvaluationBatch",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "startIndex",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "batchSize",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "pending",
+    "type": "address[]",
+    "internalType": "address[]"
+   },
+   {
+    "name": "nextIndex",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getPendingSettlementBatch",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "startIndex",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "batchSize",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "pending",
+    "type": "address[]",
+    "internalType": "address[]"
+   },
+   {
+    "name": "nextIndex",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getRoleAdmin",
+  "inputs": [
+   {
+    "name": "role",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getRoleMember",
+  "inputs": [
+   {
+    "name": "role",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "index",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getRoleMemberCount",
+  "inputs": [
+   {
+    "name": "role",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getRoleMembers",
+  "inputs": [
+   {
+    "name": "role",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address[]",
+    "internalType": "address[]"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getSubmissionInfo",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "staker",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "submissionHash",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "requestId",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "stakeAmount",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "lockedStake",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "score",
+    "type": "int128",
+    "internalType": "int128"
+   },
+   {
+    "name": "settlement",
+    "type": "int128",
+    "internalType": "int128"
+   },
+   {
+    "name": "evaluated",
+    "type": "bool",
+    "internalType": "bool"
+   },
+   {
+    "name": "settlementApplied",
+    "type": "bool",
+    "internalType": "bool"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getSubmissionInfoBatch",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "stakers",
+    "type": "address[]",
+    "internalType": "address[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "submissionInfo",
+    "type": "tuple[]",
+    "internalType": "struct YiedlStorage.SubmissionInfoView[]",
+    "components": [
+     {
+      "name": "submissionHash",
+      "type": "bytes32",
+      "internalType": "bytes32"
+     },
+     {
+      "name": "requestId",
+      "type": "bytes32",
+      "internalType": "bytes32"
+     },
+     {
+      "name": "stakeAmount",
+      "type": "uint256",
+      "internalType": "uint256"
+     },
+     {
+      "name": "lockedStake",
+      "type": "uint256",
+      "internalType": "uint256"
+     },
+     {
+      "name": "score",
+      "type": "int128",
+      "internalType": "int128"
+     },
+     {
+      "name": "settlement",
+      "type": "int128",
+      "internalType": "int128"
+     },
+     {
+      "name": "evaluated",
+      "type": "bool",
+      "internalType": "bool"
+     },
+     {
+      "name": "settlementApplied",
+      "type": "bool",
+      "internalType": "bool"
+     }
+    ]
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "getTotalLocked",
+  "inputs": [
+   {
+    "name": "users",
+    "type": "address[]",
+    "internalType": "address[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "lockedTotals",
+    "type": "uint256[]",
+    "internalType": "uint256[]"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "grantRole",
+  "inputs": [
+   {
+    "name": "role",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "account",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "hasRole",
+  "inputs": [
+   {
+    "name": "role",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "account",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bool",
+    "internalType": "bool"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "initialize",
+  "inputs": [
+   {
+    "name": "tokenAddress",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "priceOracleAddress",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "scoringEngineAddress",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "_stakeThreshold",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "_maxAbortTimeout",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "initialPoolFunding",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "invalidateSubmission",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "staker",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "reason",
+    "type": "uint8",
+    "internalType": "uint8"
+   },
+   {
+    "name": "symmetricKey",
+    "type": "bytes",
+    "internalType": "bytes"
+   },
+   {
+    "name": "evidence",
+    "type": "bytes",
+    "internalType": "bytes"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "isSubaccount",
+  "inputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bool",
+    "internalType": "bool"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "marketplaceDistribution",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "marketplaceRewards",
+  "inputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "maxAbortTimeout",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint64",
+    "internalType": "uint64"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "maxHeldAssets",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint16",
+    "internalType": "uint16"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "openChallenge",
+  "inputs": [
+   {
+    "name": "evaluatedAssetIds",
+    "type": "uint16[]",
+    "internalType": "uint16[]"
+   },
+   {
+    "name": "reserveAmount",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "submissionDeadline",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "priceReferenceStart",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "priceReferenceEnd",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "evaluationDeadline",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "adminPublicKey",
+    "type": "bytes",
+    "internalType": "bytes"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint32",
+    "internalType": "uint32"
+   }
+  ],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "prepareSettlement",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "priceOracle",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "contract IPriceOracle"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "registerAssets",
+  "inputs": [
+   {
+    "name": "symbols",
+    "type": "bytes8[]",
+    "internalType": "bytes8[]"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "registerSubaccount",
+  "inputs": [
+   {
+    "name": "subaccount",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "releaseAbortedChallengeStakes",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "stakers",
+    "type": "address[]",
+    "internalType": "address[]"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "renounceRole",
+  "inputs": [
+   {
+    "name": "role",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "callerConfirmation",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "revokeRole",
+  "inputs": [
+   {
+    "name": "role",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "account",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "scoringEngine",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "contract IYiedlScoring"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "setMarketplaceDistribution",
+  "inputs": [
+   {
+    "name": "distribution",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "setMaxHeldAssets",
+  "inputs": [
+   {
+    "name": "newMax",
+    "type": "uint16",
+    "internalType": "uint16"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "setPriceOracle",
+  "inputs": [
+   {
+    "name": "newOracle",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "setScoringEngine",
+  "inputs": [
+   {
+    "name": "newEngine",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "setStakeThreshold",
+  "inputs": [
+   {
+    "name": "newThreshold",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "setSubaccountRegistry",
+  "inputs": [
+   {
+    "name": "registry",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "settleBatch",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "stakers",
+    "type": "address[]",
+    "internalType": "address[]"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "stakeThreshold",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "startEvaluation",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "adminPrivateKey",
+    "type": "bytes",
+    "internalType": "bytes"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "startRewarding",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "subaccountRegistry",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "submit",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "staker",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "submissionHash",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "encryptedSymmetricKey",
+    "type": "bytes",
+    "internalType": "bytes"
+   },
+   {
+    "name": "encryptedPayload",
+    "type": "bytes",
+    "internalType": "bytes"
+   },
+   {
+    "name": "requestId",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "challengeStake",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "supportsInterface",
+  "inputs": [
+   {
+    "name": "interfaceId",
+    "type": "bytes4",
+    "internalType": "bytes4"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bool",
+    "internalType": "bool"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "token",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "contract IERC20"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "totalBalance",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "totalLocked",
+  "inputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "totalMarketplaceRewards",
+  "inputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "withdrawBalance",
+  "inputs": [
+   {
+    "name": "amount",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "withdrawMarketplaceRewards",
+  "inputs": [
+   {
+    "name": "rewardToken",
+    "type": "address",
+    "internalType": "contract IERC20"
+   },
+   {
+    "name": "amount",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "withdrawPool",
+  "inputs": [
+   {
+    "name": "amount",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "withdrawSubmission",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "internalType": "uint32"
+   },
+   {
+    "name": "staker",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "event",
+  "name": "AbortedStakeReleased",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   },
+   {
+    "name": "staker",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "releasedStake",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "AdminPrivateKeyRevealed",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   },
+   {
+    "name": "adminPrivateKey",
+    "type": "bytes",
+    "indexed": false,
+    "internalType": "bytes"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "AssetRegistered",
+  "inputs": [
+   {
+    "name": "assetId",
+    "type": "uint16",
+    "indexed": true,
+    "internalType": "uint16"
+   },
+   {
+    "name": "symbol",
+    "type": "bytes8",
+    "indexed": true,
+    "internalType": "bytes8"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "BalanceChanged",
+  "inputs": [
+   {
+    "name": "staker",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "oldBalance",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   },
+   {
+    "name": "newBalance",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "ChallengeAborted",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   },
+   {
+    "name": "surplusReturned",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "ChallengeOpened",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   },
+   {
+    "name": "assetCount",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   },
+   {
+    "name": "reserveAmount",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "ChallengeSettled",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   },
+   {
+    "name": "surplusReturned",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   },
+   {
+    "name": "scalingFactor",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "EvaluationStarted",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "MarketplaceDistributionSet",
+  "inputs": [
+   {
+    "name": "distribution",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "MarketplaceRewardCredited",
+  "inputs": [
+   {
+    "name": "staker",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "rewardToken",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "amount",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "MarketplaceRewardWithdrawn",
+  "inputs": [
+   {
+    "name": "staker",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "rewardToken",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "amount",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "MaxHeldAssetsUpdated",
+  "inputs": [
+   {
+    "name": "oldMax",
+    "type": "uint16",
+    "indexed": false,
+    "internalType": "uint16"
+   },
+   {
+    "name": "newMax",
+    "type": "uint16",
+    "indexed": false,
+    "internalType": "uint16"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "ParticipantScored",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   },
+   {
+    "name": "staker",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "score",
+    "type": "int128",
+    "indexed": false,
+    "internalType": "int128"
+   },
+   {
+    "name": "rawSettlement",
+    "type": "int128",
+    "indexed": false,
+    "internalType": "int128"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "ParticipantSettled",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   },
+   {
+    "name": "staker",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "finalSettlement",
+    "type": "int128",
+    "indexed": false,
+    "internalType": "int128"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "PayloadRevealed",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   },
+   {
+    "name": "staker",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "cleartextPayload",
+    "type": "int128[]",
+    "indexed": false,
+    "internalType": "int128[]"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "PoolFunded",
+  "inputs": [
+   {
+    "name": "amount",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   },
+   {
+    "name": "newPoolTotal",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "PoolWithdrawn",
+  "inputs": [
+   {
+    "name": "amount",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   },
+   {
+    "name": "newPoolTotal",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "PriceOracleUpdated",
+  "inputs": [
+   {
+    "name": "oldOracle",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "newOracle",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "RoleAdminChanged",
+  "inputs": [
+   {
+    "name": "role",
+    "type": "bytes32",
+    "indexed": true,
+    "internalType": "bytes32"
+   },
+   {
+    "name": "previousAdminRole",
+    "type": "bytes32",
+    "indexed": true,
+    "internalType": "bytes32"
+   },
+   {
+    "name": "newAdminRole",
+    "type": "bytes32",
+    "indexed": true,
+    "internalType": "bytes32"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "RoleGranted",
+  "inputs": [
+   {
+    "name": "role",
+    "type": "bytes32",
+    "indexed": true,
+    "internalType": "bytes32"
+   },
+   {
+    "name": "account",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "sender",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "RoleRevoked",
+  "inputs": [
+   {
+    "name": "role",
+    "type": "bytes32",
+    "indexed": true,
+    "internalType": "bytes32"
+   },
+   {
+    "name": "account",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "sender",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "ScoringEngineUpdated",
+  "inputs": [
+   {
+    "name": "oldEngine",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "newEngine",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "SettlementPrepared",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   },
+   {
+    "name": "scalingFactor",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   },
+   {
+    "name": "netSettlement",
+    "type": "int256",
+    "indexed": false,
+    "internalType": "int256"
+   },
+   {
+    "name": "slashCount",
+    "type": "uint32",
+    "indexed": false,
+    "internalType": "uint32"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "SlashingComplete",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "StakeThresholdUpdated",
+  "inputs": [
+   {
+    "name": "oldThreshold",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   },
+   {
+    "name": "newThreshold",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "SubaccountRegistered",
+  "inputs": [
+   {
+    "name": "subaccount",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "SubaccountRegistrySet",
+  "inputs": [
+   {
+    "name": "registry",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "Submission",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   },
+   {
+    "name": "staker",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "submissionHash",
+    "type": "bytes32",
+    "indexed": false,
+    "internalType": "bytes32"
+   },
+   {
+    "name": "encryptedSymmetricKey",
+    "type": "bytes",
+    "indexed": false,
+    "internalType": "bytes"
+   },
+   {
+    "name": "encryptedPayload",
+    "type": "bytes",
+    "indexed": false,
+    "internalType": "bytes"
+   },
+   {
+    "name": "requestId",
+    "type": "bytes32",
+    "indexed": false,
+    "internalType": "bytes32"
+   },
+   {
+    "name": "challengeStake",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "SubmissionInvalidated",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   },
+   {
+    "name": "staker",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "reason",
+    "type": "uint8",
+    "indexed": false,
+    "internalType": "uint8"
+   },
+   {
+    "name": "symmetricKey",
+    "type": "bytes",
+    "indexed": false,
+    "internalType": "bytes"
+   },
+   {
+    "name": "evidence",
+    "type": "bytes",
+    "indexed": false,
+    "internalType": "bytes"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "SubmissionsClosed",
+  "inputs": [
+   {
+    "name": "challengeId",
+    "type": "uint32",
+    "indexed": true,
+    "internalType": "uint32"
+   },
+   {
+    "name": "submitterCount",
+    "type": "uint32",
+    "indexed": false,
+    "internalType": "uint32"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "error",
+  "name": "AccessControlBadConfirmation",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "AccessControlUnauthorizedAccount",
+  "inputs": [
+   {
+    "name": "account",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "neededRole",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "AdminPublicKeyAlreadyUsed",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "AllEvaluated",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "AlreadyEvaluated",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "AlreadyInitialized",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "BelowStakeThreshold",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "CannotAbort",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "ChallengeActive",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "ChallengeAlreadyOpen",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "DeadlineInPast",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "DuplicateSymbol",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "EmptyAdminPrivateKey",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "EmptyAdminPublicKey",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "EmptyHash",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "EmptySymbol",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "EvaluationBeforeSubmissionDeadline",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "EvaluationDeadlineInPast",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "EvaluationDeadlineTooFar",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "ExceedsPoolBalance",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "ExpectedStrictlyNegativeInSlashingPhase",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "ExpectedZeroOrPositiveInRewardingPhase",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "HashMismatch",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "InsufficientBalance",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "InsufficientMarketplaceRewards",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "InsufficientPool",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "InvalidEncryptedPayloadLength",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "InvalidPriceWindow",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "LengthMismatch",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NoAssets",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NoLockedStake",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NoSubmission",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotAbortedPhase",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotAllEvaluated",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotAllSettled",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotAllSlashesApplied",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotAuthorized",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotChallengeParticipant",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotClosedOrEvaluatingPhase",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotClosedPhase",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotEvaluated",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotEvaluatingPhase",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotMarketplaceDistribution",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotOpenPhase",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotRewardingPhase",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotSlashingOrRewardingPhase",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotSlashingPhase",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotSubaccount",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotSubaccountRegistry",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "OpenChallengeMissing",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "OpenChallengesExist",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "OracleEndPriceCountMismatch",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "OraclePricesNotLocked",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "OracleStartPriceCountMismatch",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "OracleStartPricesUnavailable",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "PriceReferenceEndAfterEvaluationDeadline",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "PriceReferenceEndBeforeSubmissionDeadline",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "ReentrancyGuardReentrantCall",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "SafeERC20FailedOperation",
+  "inputs": [
+   {
+    "name": "token",
+    "type": "address",
+    "internalType": "address"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "SettlementOverflow",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "SlashExceedsLockedStake",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "SubaccountRegistryAlreadySet",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "SubaccountRegistryMismatch",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "SubmissionDeadlinePassed",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "TooEarly",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "ZeroAddress",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "ZeroAmount",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "ZeroMaxAbortTimeout",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "ZeroOracleAddress",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "ZeroScoringAddress",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "ZeroStaker",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "ZeroTokenAddress",
+  "inputs": []
+ }
+]
