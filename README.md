@@ -304,6 +304,126 @@ For a key made without the flag, `python -m yiedl.v3.keystore save-password my-d
 
 A key given this way has no key file to keep the SDK's note of your owner beside, so the note goes to `~/.yiedl/`, named after the key's address. On a server whose home folder does not survive a restart, set `YIEDL_PIN_FILE` to a file that does: without its note, the SDK cannot tell that the key was linked to another owner in between.
 
+## SDK reference
+
+Everything a participant uses, by task. `api` is a `YiedlAPI` object; every name is imported from `yiedl.v3` unless said otherwise. The commands (`keystore`, `link`, `example`, `upgrades`) and the environment settings are in "Settings" above.
+
+### Making the object
+
+```python
+from yiedl.v3 import CompetitionType, YiedlAPI
+
+api = YiedlAPI(delegate="my-delegate", subaccount=1, competition_type=CompetitionType.UPDOWN)
+```
+
+| Argument | What it is |
+| --- | --- |
+| `competition_type` | `CompetitionType.UPDOWN` or `CompetitionType.NEUTRAL` (or `"updown"`, `"neutral"`); required |
+| `delegate` | The key: its number or name from `python -m yiedl.v3.keystore list` (delegate 1 if left out) |
+| `signer` | A key already unlocked with `keystore.load(...)`, instead of `delegate` |
+| `subaccount` | The subaccount to submit for, by number (1, 2, ...); the only one if left out and there is one |
+| `rpc_url`, `max_fee`, `max_stake`, `pin_file` | As in "Settings" |
+| `competition_address`, `registry_address`, `token_address`, `token_decimals`, `chain_id`, `upgrade_state` | Only for a competition that is not built in (tests); left out, the built-in production competition is used |
+
+### The key and its link
+
+| Call | What it does or returns |
+| --- | --- |
+| `api.status()` | Whether the key is linked to an owner and, if so, the owner and its subaccounts with their balances; cheap to call again while waiting for the link |
+| `api.get_account()` | The chosen subaccount: its number, the owner, and its address, checked on chain |
+| `api.get_subaccounts()` | The owner's subaccounts the key may submit for, numbered from 1, with `created` and `max_subaccounts` |
+| `api.for_subaccount(n)` | The same object for subaccount `n`, with the same key and settings |
+| `api.get_balance()` | The subaccount's `free` and `locked` tokens |
+| `api.stake_threshold()` | The smallest stake a submission may carry |
+| `api.make_link_string(valid_seconds=3600)` | A link string for this key (`.text` to paste on the website's Daily page); `make_link_string(api_updown, api_neutral)` makes one for both |
+| `api.revoke_link_offers()` | Cancels every link string of the key not used yet (sent by the key: needs HYPE) |
+| `api.remove_self_as_delegate()` | Unlinks the key from its owner (needs HYPE) |
+| `api.forget_owner()` | Clears the SDK's note of the owner, after linking the key to another owner on purpose |
+| `api.sender`, `api.subaccount` | The key's address, and the chosen subaccount's address |
+
+### Rounds
+
+| Call | What it returns |
+| --- | --- |
+| `api.get_current_round()` | The round taking submissions now, or `None` |
+| `api.check_round_open()` | Whether a round is taking submissions now |
+| `api.get_open_rounds()` | The rounds taking submissions now, as `Round` objects |
+| `api.round_details(n)` | Round `n`: its assets (`symbols`) in order, its times and its phase |
+| `api.rounds_for_day(day)`, `api.round_for_day(day)` | The rounds whose price window starts on a UTC day (`"YYYY-MM-DD"`, a `date` or a `datetime`) |
+| `api.round_prices(n)` or `api.round_prices(day=...)` | The start and end price of each asset, as the oracle recorded them |
+
+### Submitting
+
+| Call | What it does |
+| --- | --- |
+| `api.upload_predictions("predictions.csv", stake=10)` | Seals the predictions and submits them to the current round. Give one of a CSV path (`symbol`, `prediction` columns), `df=` a DataFrame, or `predictions=` values by symbol; `round_num=` another open round; `dry_run=True` sends nothing. Returns the transaction hash |
+| `api.withdraw_submission()` | Takes back the submission to the open round; its stake becomes free |
+| `api.release_stake(n)` | Frees the stake still locked on round `n` if that round was aborted |
+| `convert_weekly(api, "weekly.csv")` | Turns a weekly-competition prediction into values by symbol for `upload_predictions(predictions=...)` (see "Submitting a weekly prediction"); `ConversionError` if it cannot |
+
+### Results
+
+| Call | What it returns |
+| --- | --- |
+| `api.submission_status(n)` | The subaccount's submission to round `n` (the current one if left out): stake, whether evaluated and settled, score, settlement; `None` if there is none |
+| `api.round_model_performances(last=10)` | The same for each submission among the last `last` rounds, newest first |
+| `api.verify_round(n)` | After round `n`'s key is published: opens your sealed submission and checks it against what the contract holds (`opens`, `predictions`, `score`, `settlement`, `invalidated`) |
+
+### Subaccounts
+
+| Call | What it does |
+| --- | --- |
+| `api.create_subaccount()` | Creates a new subaccount for the owner (needs HYPE); its number and address |
+| `api.move(from_number, to_number, amount)` | Moves free balance between two of the owner's subaccounts (needs HYPE) |
+| `api.move_many([(1, 2, 10), (3, 2, 5)])` | Several moves, in order, up to 15 per transaction |
+
+### Datasets
+
+`Datasets` holds the six datasets: `LATEST`, `HISTORICAL`, `WEEKLY`, `DAILY`, `ROLLING_WEEKLY` and `ROLLING_DAILY`. Each has `name`, `description`, `published` and `file`.
+
+| Call | What it does |
+| --- | --- |
+| `Datasets.show()` | Prints every dataset |
+| `Datasets.ROLLING_WEEKLY.download("data")` | Downloads it, checked against the server's checksum and resumed if interrupted; returns the file or the folder it was unpacked into. Options: `unzip=False` (keep a zip), `force=True` (download again), `verify=True` (hash every file again), `show_progress=False` |
+| `download_latest_dataset("data")`, `download_historical_dataset("data")` | The same as `Datasets.LATEST.download` and `Datasets.HISTORICAL.download` |
+
+### Keys in Python (`from yiedl.v3 import keystore`)
+
+| Call | What it does |
+| --- | --- |
+| `keystore.load(which, password=None)` | Unlocks a key by number, name or file path (asks for the password if not given); pass it as `signer=` |
+| `keystore.delegates()`, `keystore.find(which)` | The keys in the SDK's folder; one of them by number or name |
+| `keystore.new_delegate(name)`, `keystore.create_delegate(name)`, `keystore.import_delegate(path, name)` | A new key, an existing key locked with a password, or a key file made before, kept as the next number |
+| `keystore.save_password(which)`, `keystore.forget_password(which)` | Saves or deletes a key's password beside it (see "The key's password") |
+| `keystore.folder()` | The folder the keys are kept in, `~/.yiedl/delegates` |
+
+### Upgrades
+
+`api.upgrades()` says what differs on chain from the upgrade settings this version carries (the same as `python -m yiedl.v3.upgrades show`).
+
+### Errors
+
+Each says why in plain words. Those raised before anything is signed or sent:
+
+| Error | When |
+| --- | --- |
+| `NotLinked` | The key is not linked to an owner in this competition |
+| `OwnerChanged` | The chain links the key to another owner than the one the SDK recorded |
+| `SubaccountRefused` | The subaccount is not one this key may submit for |
+| `SigningRefused` | The SDK refused to sign: another chain, recipient or fields than it meant, or a fee past the limit |
+| `NotEnoughGas` | The key holds too little HYPE for the transaction's fee |
+| `UpgradeChanged` | The upgrade settings on chain differ from what this version carries; submissions stop until you update the SDK |
+| `SealCheckFailed` | The sealed submission would be invalidated |
+| `LinkRefused` | The SDK refused to make a link string |
+| `ConversionError` | A weekly prediction cannot be converted |
+| `DatasetDownloadError` | A dataset could not be downloaded, checked or unpacked, or the server does not offer it |
+
+And those after sending: `ContractRefused` (the contract refused the call; `error` is its reason), `TransactionFailed` (mined and failed), `NotConfirmed` (sent, but no receipt in time: it may still be mined), and `RPCUnavailable` (the RPC did not answer).
+
+### Lower level
+
+`seal`, `open_sealed` and `submission_hash` seal, open and hash a submission as the contract does; `SealedSubmission` is what is submitted. `Round` is one round as the contract describes it. `MISSING` (-2^127) marks an asset as "no prediction". `Competition` is the contract itself, as `api.competition`. `Signer` and `LocalKeySigner` are what signs; `QuietHTTPProvider` is the RPC provider the SDK uses.
+
 ## Releasing (maintainers)
 
 The built-in table (`yiedl/v3/deployments.py`) holds one deployment, named by the marker beside it, `NETWORK`: `"staging"` while it is a test deployment, updated whenever staging is redeployed, and `"production"` with production's addresses. Replace the table (`BUILT_IN`), its upgrade record (`UPGRADE_RECORDS`) and the marker together, in one change, each address checked on chain first. The tests refuse a release (a version that is not a `.devN` version) unless the marker is `"production"`, no staging address or rehearsal token remains anywhere in the table or the record, and the token has 6 decimals. A staging table ships only in a development version.
