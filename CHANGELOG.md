@@ -1,3 +1,9 @@
+## [0.3.1] - 2026-11-27
+No change to the package's code.
+
+- README: an SDK reference, every public call by task.
+- Tests: the release guard keeps the test deployments' addresses as SHA-256 digests only.
+
 ## [0.3.0] - 2026-11-27
 The daily competition (`yiedl.v3`), for the competition contracts in which participants act only
 through subaccounts. Its built-in table is production's, deployed on HyperEVM on 27 Nov 2026
