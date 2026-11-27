@@ -1,14 +1,13 @@
+# yiedl-ai
 
-# Submission Script
+The Python SDK for Yiedl's two competitions: the daily competition (`yiedl.v3`, below) and the weekly competition (`yiedl`). Python 3.11 or later.
 
- Please refer to `quickstart.ipynb` and this [accompanying guide](https://docs.yiedl.ai/rci-competition/data-scientists/getting-started-via-automated-submissions) as the main tutorial on submitting predictions programmatically.
+    pip install "yiedl-ai[v3]"
 
-## Python Version Requirement
-```>= 3.11```
+# Weekly competition (`yiedl`)
 
-## Installation
+See `quickstart.ipynb` and the [weekly competition guide](https://docs.yiedl.ai/rci-competition/data-scientists/getting-started-via-automated-submissions).
 
-    pip install yiedl-ai
 # Daily competition (`yiedl.v3`)
 
 The daily competition runs on HyperEVM. You stake YIEDL on a sealed prediction, and the SDK seals, submits and checks from your machine. The weekly competition above is separate and unchanged.
