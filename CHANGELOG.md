@@ -1,3 +1,9 @@
+## [0.3.2] - 2026-11-27
+No change to the package's code.
+
+- README: the weekly and the daily competition in separate sections; the maintainers' release
+  notes and the notes on staking real funds are gone.
+
 ## [0.3.1] - 2026-11-27
 No change to the package's code.
 

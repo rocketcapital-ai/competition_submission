@@ -277,7 +277,7 @@ The link commands, each for both competitions unless `--competition updown` or `
 
 The example script: `python -m yiedl.v3.example [PATH]` writes it to `main.py` in the current folder (or to `PATH`), never over a file already there.
 
-The upgrade command (see "What to know before staking real funds"):
+The upgrade command:
 
 | Command | What it does |
 | --- | --- |
@@ -422,19 +422,3 @@ And those after sending: `ContractRefused` (the contract refused the call; `erro
 ### Lower level
 
 `seal`, `open_sealed` and `submission_hash` seal, open and hash a submission as the contract does; `SealedSubmission` is what is submitted. `Round` is one round as the contract describes it. `MISSING` (-2^127) marks an asset as "no prediction". `Competition` is the contract itself, as `api.competition`. `Signer` and `LocalKeySigner` are what signs; `QuietHTTPProvider` is the RPC provider the SDK uses.
-
-## Releasing (maintainers)
-
-The built-in table (`yiedl/v3/deployments.py`) holds one deployment, named by the marker beside it, `NETWORK`: `"staging"` while it is a test deployment, updated whenever staging is redeployed, and `"production"` with production's addresses. Replace the table (`BUILT_IN`), its upgrade record (`UPGRADE_RECORDS`) and the marker together, in one change, each address checked on chain first. The tests refuse a release (a version that is not a `.devN` version) unless the marker is `"production"`, no staging address or rehearsal token remains anywhere in the table or the record, and the token has 6 decimals. A staging table ships only in a development version.
-
-## What to know before staking real funds
-
-- **The RPC provider is trusted for what the SDK reads**: rounds, the encryption key, the asset list, balances, the minimum stake, which owner the key is linked to, and the subaccount checks. The default is HyperEVM's own public endpoint.
-- **What the SDK always enforces**, whatever the provider says: it signs only for HyperEVM; a submission or its withdrawal goes only to a subaccount of the owner its key is linked to, with no value and exactly the call it built; it stops if the chain names another owner than the one in its note; it takes the competitions, their registries, the token and its decimals, the scoring engines and the oracle from what is built in, and refuses to submit if the competition uses another scoring engine or oracle; and it refuses a transaction whose fee could exceed `YIEDL_MAX_FEE`. The only transaction that carries coin is `keystore send-hype`, the key's own HYPE to a wallet you type, after its password and a typed `yes`.
-- **A link string is built and checked by the SDK itself**: the SDK writes the statement its key signs from the chain id and registry addresses it carries, compares it with the registry's own, and signs nothing on any difference. It never signs anything a node or a website hands it.
-- **The delegate key chooses the stake**, up to the subaccount's whole free balance, and can replace or cancel any submission of your subaccounts. It cannot take tokens out of them. With the registry's program of the subaccount additions (staging4's) it can also move free balance between your subaccounts (gathering it into one, say) and create subaccounts up to the cap. You limit what is at risk by how much each subaccount holds. If the key may have leaked, remove it as your delegate on the website's Daily page first, then withdraw.
-- **A stake goes back to the free balance when its round settles**, with its gain or loss, and must be staked again on a new submission to stay in play.
-- **If a round is never settled**: from its evaluation deadline, a round that is fully evaluated can no longer be cancelled, and anyone may send the steps that finish its settlement; a round that is not fully evaluated can be cancelled only by the operator or by one of its own participants, that is by the owner of a subaccount that submitted to it, through that subaccount (the SDK does neither). Then any key can return the stake still locked on it to the subaccount's free balance: `api.release_stake(n)`. A stake already returned is not sent for again: the SDK says there is nothing locked and sends nothing.
-- **Upgrades take effect at once, and the SDK stops submitting after one until you update it.** Yiedl's Safe (a shared wallet with several owners) holds the rights to upgrade the competitions, their subaccount registries and the subaccounts, and an upgrade is one Safe transaction that takes effect immediately. The SDK carries, built in, the programs the contracts run, who holds each upgrade right, and the Safe's owners. Before every submission it reads all of this from the chain and refuses to submit, naming what changed, when the programs, the upgrade rights or the Safe's owners differ from what this version carries (also when the Safe has a module or a guard). Submissions stay stopped until you install a release that carries the change (`pip install -U "yiedl-ai[v3]"`). `python -m yiedl.v3.upgrades show` lists what differs. After the upgrade rights are given up for good, a release carries that state and the SDK then expects nobody to hold them. Taking a submission back is never stopped by these checks: it goes on, and prints what they found. Releasing a stake, revoking link strings and leaving the owner are not checked at all.
-- **What the upgrade checks cannot see**: a node that lies the same way on every read, and a change made between the checks and the moment your submission is mined.
-- **A key file protects the key at rest**, not while a script is running with it unlocked.
